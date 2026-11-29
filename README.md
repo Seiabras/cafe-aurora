@@ -31,7 +31,7 @@ matiz de todas as cores.
 O site está em 13 idiomas (cada parte nova nasce em pt-BR e entra nas outras numa leva só): português do Brasil na raiz e `/pt-pt/`, `/es/`, `/ca/`, `/nl/`, `/en/`, `/fr/`, `/de/`,
 `/it/`, `/intl/` (inglês internacional), `/ja/`, `/ko/` e `/zh-hant/`, com as alternativas
 de cada página para os buscadores; o simulador de cada idioma do Linu Sites abre o Café no mesmo idioma. As páginas de cada idioma são geradas no repositório do
-Linu Sites (`Seiabras/linu-sites`, privado desde 29/11/2026; o site é https://sites.linupedia.com.br) (o modelo e os textos ficam em `ferramentas/cafe/`); aqui ficam as
+Linu Sites, `Seiabras/linu-sites` (privado desde 29/11/2026), onde o modelo e os textos ficam em `ferramentas/cafe/`; aqui ficam as
 páginas prontas. As frases que o script escreve vão num `<script type="application/json">` em cada página.
 
 Desde 1/11/2026, as versões `/bootstrap/` e `/tailwind/` também estão nos 13 idiomas (`/<idioma>/bootstrap/`,
