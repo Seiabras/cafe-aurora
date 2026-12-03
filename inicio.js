@@ -43,6 +43,12 @@
       lic.href = 'https://github.com/Seiabras/cafe-aurora/blob/main/LICENSE.md';
       lic.textContent = T.direitos_licenca || 'PolyForm Noncommercial';
       linha.append(document.createTextNode(T.direitos + ' '), lic);
+      // os Termos de uso e a Privacidade (regra 15), por enquanto só em pt-BR: as páginas ficam na raiz do Café
+      [['termos', '/termos.html'], ['privacidade', '/privacidade.html']].forEach(function (par) {
+        if (!T[par[0]]) return;
+        var a = document.createElement('a'); a.href = par[1]; a.textContent = T[par[0]];
+        linha.append(document.createTextNode(' · '), a);
+      });
       idiomas.after(linha);
     }
     if (!menu || !T.efeitos) { raiz.classList.remove('sem-efeitos'); return; }
