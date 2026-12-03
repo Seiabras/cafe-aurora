@@ -233,6 +233,27 @@ Duas coisas só no aparelho de verdade: o deslizar do dedo com a depuração lig
 O inspetor e o seletor de idiomas também existem genéricos, para outros sites, em
 `linuarquivos/modelos/ferramentas/depuracao/`.
 
+## O item escolhido em destaque e o botão “Efeitos visuais” (3/12/2026)
+
+No cardápio, nas cinco versões e nos dois modos, o cartão escolhido (ponteiro em cima, foco do teclado ou toque) sobe,
+cresce 5%, ganha borda cheia e brilho na cor dele (de dia, marrom-dourado), e os outros recuam: ficam menores, mais
+apagados e com menos cor. O `scale` e o `translate` são propriedades à parte do `transform`, então somam com a
+inclinação do `script.js`. Com “menos movimento” ou “Parar animações”, nada cresce nem sobe; o brilho fica.
+
+O interruptor **“Efeitos visuais”** liga e desliga isso tudo (o destaque, a inclinação, a luz que segue o ponteiro e o
+zoom da foto). Abre **ligado**; desligado, o `<html>` ganha `.sem-efeitos` e a escolha fica no navegador
+(`aurora-efeitos`), aplicada pelo `inicio.js` antes de pintar. Fica ao lado do teste na versão principal e logo acima
+dos cartões nas outras. Por enquanto só em pt-BR (a chave `ux.efeitos`): nas outras línguas o botão não aparece e os
+efeitos ficam sempre ligados, até a tradução entrar numa leva só.
+
+| Parte | Arquivos |
+|---|---|
+| Destaque e `.sem-efeitos` | `recursos.css` (bloco 7, versão principal) e `padaria.css` (as outras quatro) |
+| Interruptor | `inicio.js` (o mesmo nas cinco versões) |
+
+Conferido em 3/12/2026 com Playwright em 390, 820 e 1280 px, de dia e de noite, no CSS puro, no Bootstrap e no Pico:
+o botão abre ligado, desliga ao toque e o console fica sem erros.
+
 ## Segurança
 
 O site segue a mesma política de segurança dos sites do Linu Sites: tudo vem do próprio endereço, sem CDN, sem fonte

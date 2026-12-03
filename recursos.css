@@ -365,3 +365,61 @@ html.a11y-parado body{cursor:auto !important}
 @media (prefers-reduced-motion:reduce){
   .hud__titulo,.hud__sistema::after,.dep-barra__luz::before{animation:none}
 }
+
+/* ============ 7. O item escolhido se destaca (3/12/2026) ============
+   No café e na padaria: o cartão sob o ponteiro, com o foco do teclado ou tocado sobe, cresce um pouco, ganha borda
+   cheia e brilho na cor dele, e os outros recuam (menores, mais apagados), para o escolhido ficar sozinho na frente.
+   O scale e o translate são propriedades à parte do transform, então somam com a inclinação que o script.js escreve.
+   Vale para o .card (CSS puro, Tailwind, Bulma e Pico) e o .card-aurora (Bootstrap). */
+:is(.card,.card-aurora).tilt{--brilho:185 100% 55%}
+:is(.card,.card-aurora).card--m{--brilho:315 100% 62%}
+:is(.card,.card-aurora).card--v{--brilho:265 92% 68%}
+:is(.card,.card-aurora).card--a{--brilho:35 100% 62%}
+[data-modo="dia"] :is(.card,.card-aurora).tilt{--brilho:28 75% 42%}
+#menu :is(.card,.card-aurora).tilt.in{
+  transition:border-color .3s,box-shadow .3s,transform .35s var(--ease),scale .3s var(--ease),translate .3s var(--ease),
+    opacity .3s,filter .3s;
+  transition-delay:0s;
+}
+:root #menu :is(.card,.card-aurora).tilt:is(:hover,:focus-within,:active){
+  position:relative;z-index:2;scale:1.05;translate:0 -6px;
+  border-color:hsl(var(--brilho));
+  box-shadow:0 0 0 2px hsl(var(--brilho) / .9),0 30px 70px -18px hsl(var(--brilho) / .75),0 0 46px hsl(var(--brilho) / .4);
+}
+:root[data-modo="dia"] #menu :is(.card,.card-aurora).tilt:is(:hover,:focus-within,:active){
+  box-shadow:0 0 0 2px hsl(var(--brilho) / .85),0 30px 60px -20px hsl(24 60% 25% / .55),0 0 36px hsl(42 100% 60% / .45);
+}
+#menu:has(.tilt:is(:hover,:focus-within,:active)) :is(.card,.card-aurora).tilt.in:not(:hover,:focus-within,:active){
+  opacity:.45;scale:.96;filter:saturate(.55) brightness(.85);
+}
+[data-modo="dia"] #menu:has(.tilt:is(:hover,:focus-within,:active)) :is(.card,.card-aurora).tilt.in:not(:hover,:focus-within,:active){
+  opacity:.55;filter:saturate(.6) brightness(.97);
+}
+@media (prefers-reduced-motion:reduce){
+  :root #menu :is(.card,.card-aurora).tilt:is(:hover,:focus-within,:active){scale:none;translate:none}
+  #menu:has(.tilt:is(:hover,:focus-within,:active)) :is(.card,.card-aurora).tilt.in:not(:hover,:focus-within,:active){scale:none}
+}
+html.a11y-parado #menu :is(.card,.card-aurora).tilt{scale:none !important;translate:none !important}
+
+/* O botão "Efeitos visuais" (3/12/2026, criado pelo inicio.js): um interruptor, ligado por padrão. Desligado, o
+   <html> ganha .sem-efeitos e o cardápio fica parado: sem destaque, sem inclinação, sem luz que segue o ponteiro,
+   sem zoom na foto e sem apagar os outros. Fica só a borda que muda de cor, para o toque ainda ter resposta. */
+.efeitos-troca{--cor-ef:185 100% 55%;display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:.35rem 1rem .35rem .5rem;
+  border:1px solid hsl(var(--cor-ef) / .45);border-radius:999px;background:transparent;color:inherit;font:inherit;
+  font-size:.9rem;letter-spacing:.06em;cursor:pointer;transition:border-color .2s ease-out,background-color .2s ease-out}
+.efeitos-troca:hover{border-color:hsl(var(--cor-ef));background:hsl(var(--cor-ef) / .08)}
+.efeitos-troca:focus-visible{outline:2px solid hsl(var(--cor-ef));outline-offset:3px}
+.efeitos-troca i{position:relative;flex:none;width:40px;height:24px;border-radius:12px;background:hsl(0 0% 50% / .4);transition:background-color .2s ease-out}
+.efeitos-troca i::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s ease-out}
+.efeitos-troca[aria-pressed="true"] i{background:hsl(var(--cor-ef))}
+.efeitos-troca[aria-pressed="true"] i::after{transform:translateX(16px)}
+[data-modo="dia"] .efeitos-troca{--cor-ef:28 75% 42%}
+.efeitos-linha{margin:1.5rem 0 1.25rem;display:flex;justify-content:flex-end}
+
+@media (max-width:699px){.efeitos-linha{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.efeitos-troca i,.efeitos-troca i::after{transition:none}}
+html.sem-efeitos #menu :is(.card,.card-aurora).tilt{transform:none !important;scale:none !important;translate:none !important;
+  opacity:1 !important;filter:none !important;box-shadow:none !important}
+html.sem-efeitos #menu :is(.card,.card-aurora).tilt::before{display:none}
+html.sem-efeitos #menu :is(.card,.card-aurora).tilt .card__foto img{transform:none !important}

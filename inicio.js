@@ -28,6 +28,36 @@
     }
   } catch (e) {}
 
+  // Os efeitos visuais do cardápio (3/12/2026): ligados por padrão; desligados só se a pessoa tirou no botão
+  try { if (localStorage.getItem('aurora-efeitos') === '0') raiz.classList.add('sem-efeitos'); } catch (e) {}
+  // O botão que liga e desliga, no alto do cardápio, nas cinco versões (é o mesmo inicio.js em todas). Só aparece no
+  // idioma que já tem o texto (ux.efeitos); num idioma sem ele, os efeitos ficam sempre ligados.
+  document.addEventListener('DOMContentLoaded', function () {
+    var menu = document.getElementById('menu'), T = {};
+    try { T = JSON.parse(document.getElementById('textos-cafe').textContent).ux || {}; } catch (e) {}
+    if (!menu || !T.efeitos) { raiz.classList.remove('sem-efeitos'); return; }
+    var botao = document.createElement('button'), chave = document.createElement('i');
+    botao.type = 'button'; botao.className = 'efeitos-troca';
+    botao.setAttribute('aria-label', T.efeitos_aria || T.efeitos);
+    chave.setAttribute('aria-hidden', 'true');
+    botao.append(chave, document.createTextNode(T.efeitos));
+    function marcar() { botao.setAttribute('aria-pressed', String(!raiz.classList.contains('sem-efeitos'))); }
+    botao.addEventListener('click', function () {
+      raiz.classList.toggle('sem-efeitos');
+      try { localStorage.setItem('aurora-efeitos', raiz.classList.contains('sem-efeitos') ? '0' : '1'); } catch (e) {}
+      marcar();
+    });
+    marcar();
+    // na versão principal, ao lado do teste; nas outras, logo antes dos cartões
+    var fim = menu.querySelector('.menu-filtros__fim'), cartao = menu.querySelector('.tilt');
+    if (fim) { fim.append(botao); return; }
+    if (!cartao) return;
+    var grade = cartao.parentElement;
+    while (grade.parentElement !== menu && grade.parentElement && !grade.querySelectorAll('.tilt')[1]) grade = grade.parentElement;
+    var linha = document.createElement('p'); linha.className = 'efeitos-linha'; linha.append(botao);
+    grade.parentElement.insertBefore(linha, grade);
+  });
+
   var jaAbriu = false;
   try {
     jaAbriu = sessionStorage.getItem('aurora-abertura') === '1';
