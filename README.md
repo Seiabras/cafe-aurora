@@ -291,3 +291,7 @@ Pela regra 6 do linuarquivos, cada aparelho tem o seu layout:
 
 Também deixou de rolar de lado no celular (o menu de gaveta e o halo do topo esticavam a página para 445 px).
 
+## Licença
+
+PolyForm Noncommercial 1.0.0 (`LICENSE.md`): o código pode ser lido, estudado e alterado para fins não comerciais;
+uso comercial só com autorização por escrito.
