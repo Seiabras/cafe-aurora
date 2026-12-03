@@ -35,6 +35,16 @@
   document.addEventListener('DOMContentLoaded', function () {
     var menu = document.getElementById('menu'), T = {};
     try { T = JSON.parse(document.getElementById('textos-cafe').textContent).ux || {}; } catch (e) {}
+    // O autor e a licença no rodapé (3/12/2026, regra 15), no idioma que já tem o texto (ux.direitos), nas cinco versões
+    var idiomas = document.querySelector('.idiomas-troca');
+    if (T.direitos && idiomas && !document.querySelector('.direitos-troca')) {
+      var linha = document.createElement('p'), lic = document.createElement('a');
+      linha.className = 'versoes-troca direitos-troca';
+      lic.href = 'https://github.com/Seiabras/cafe-aurora/blob/main/LICENSE.md';
+      lic.textContent = T.direitos_licenca || 'PolyForm Noncommercial';
+      linha.append(document.createTextNode(T.direitos + ' '), lic);
+      idiomas.after(linha);
+    }
     if (!menu || !T.efeitos) { raiz.classList.remove('sem-efeitos'); return; }
     var botao = document.createElement('button'), chave = document.createElement('i');
     botao.type = 'button'; botao.className = 'efeitos-troca';
